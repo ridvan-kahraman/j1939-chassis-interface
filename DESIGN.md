@@ -88,6 +88,40 @@ Task: `MainTask`, cyclic 10 ms. Call order inside `PRG_Main`:
 
 31 POUs (11 programs, 7 function blocks, 12 functions, 1 interface) plus 38 methods and 4 properties; about 7,000 lines of ST with headers and layout.
 
+Folders in the CODESYS project:
+
+```
+PRG_Main                      Call Order, Called by MainTask
+01 Types                      CAN Frame, PGN and SPN Index Types
+02 GVLs                       Protocol Constants
+04 Modules
+  01 Chassis Bus
+    01 CAN Port
+    02 J1939 Rx
+  02 Chassis Signals
+    01 SPN Decode
+    02 DM1 Monitor
+    03 Chassis Data
+  03 Interlocks
+  04 Logger
+  05 HMI
+05 Config                     Configuration of the Whole Interface
+06 Alarms and Warnings
+07 Simulation
+08 Tests
+```
+
+Every module, `05 Config` and `06 Alarms and Warnings` use the same sub-folders, and an empty one is left out:
+
+| Folder | Content |
+| --- | --- |
+| `01 Types` | Structures and Enums |
+| `02 GVLs` | Global, Persistent, Default and Limit Lists |
+| `03 Logic` | Function Blocks, Functions and Interfaces Only |
+| `04 Modules` | The Programs That Run Them |
+
+`FN_ValPgnCfg`, `FN_ValSpnCfg` and `FN_ValInterlockCfg` sit in the module whose structure they validate. There is no top-level `03 Logic`, because every building block belongs to one module.
+
 ## 4. CAN and J1939 Basics Used Here
 
 29-bit identifier:
