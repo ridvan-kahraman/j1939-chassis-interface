@@ -101,7 +101,7 @@ Fault injection through `GVL_Sim.g_stSimFault`:
 
 ## Running It
 
-1. Open `j1939_chassis_interface.project` in CODESYS V3.5 SP21.
+1. Open `src/j1939_chassis_interface.project` in CODESYS V3.5 SP21.
 2. Build and check for 0 errors and 0 warnings.
 3. Go online with the simulation (`Online > Simulation`, then `Online > Login`) and start the application.
 4. Open `Visu_ChassisLive` and watch the drive profile give and block the permit.
@@ -109,8 +109,8 @@ Fault injection through `GVL_Sim.g_stSimFault`:
 
 ## Folder Layout
 
-- `j1939_chassis_interface.project`: The CODESYS Project
-- `j1939_chassis_interface.hmi.json`: Source of the Two HMI Pages (Chassis Live Data and Diagnostics) with Their Variable Bindings
+- `src/j1939_chassis_interface.project`: The CODESYS Project
+- `src/j1939_chassis_interface.hmi.json`: Source of the Two HMI Pages (Chassis Live Data and Diagnostics) with Their Variable Bindings
 - `st/`: Every Object Exported as a `.st` File, for Reading and Diffs
 - `xml/`: PLCopen XML Export
 - `DESIGN.md`: Design Sheet
