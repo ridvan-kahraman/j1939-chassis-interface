@@ -2,6 +2,9 @@
 
 CODESYS V3.5 control project for a superstructure controller that listens to the CAN bus of a truck chassis. It reads five standard SAE J1939 parameter groups, decodes the signals it needs, watches the diagnostic messages of the chassis and decides whether the superstructure may work. The machine on top does not matter: a crane, a pump, a compactor or a platform uses the same interface.
 
+> [!NOTE]
+> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. The "Pascal" label on each repo means Structured Text.
+
 All logic is written in Structured Text. The project runs in the CODESYS simulation with a built-in chassis model, so no CAN hardware is needed.
 
 > **Not a Real Vehicle.** This is a demonstration and training project. The chassis, its ECUs and the drive profile are an invented scenario. It was never commissioned or run on a real vehicle. The default signal positions, scales and source addresses must be checked against the documentation of the chassis before use.
