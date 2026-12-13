@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "name": "ChassisLive",
+      "title": "Chassis Live Data",
+      "theme": "light",
+      "icon": "speed",
+      "info": [
+        {
+          "label": "Shown Alarms",
+          "value": "GVL_Hmi.g_stStatus.usiAlarmCount",
+          "decimals": 0
+        }
+      ],
+      "machine": {
+        "states": [
+          {
+            "on": "GVL_Hmi.g_stStatus.xPermit",
+            "text": "Permit Given",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "idle": {
+          "text": "Permit Blocked",
+          "tone": "warn",
+          "icon": "warning"
+        },
+        "detail": "GVL_Hmi.g_stStatus.sBlock"
+      },
+      "login": false,
+      "size": "1280x720",
+      "grid": [
+        24,
+        8
+      ],
+      "widgets": [
+        {
+          "type": "value",
+          "at": [
+            1,
+            1,
+            6,
+            3
+          ],
+          "title": "Engine Speed",
+          "icon": "speed",
+          "value": "GVL_Hmi.g_stStatus.rEngineSpeed",
+          "unit": "rpm",
+          "decimals": 0,
+          "min": 0,
+          "max": 3000
+        },
+        {
+          "type": "value",
+          "at": [
+            7,
+            1,
+            6,
+            3
+          ],
+          "title": "Vehicle Speed",
+          "icon": "speed",
+          "value": "GVL_Hmi.g_stStatus.rVehicleSpeed",
+          "unit": "km/h",
+          "decimals": 1,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "value",
+          "at": [
+            13,
+            1,
+            6,
+            3
+          ],
+          "title": "Coolant Temperature",
+          "icon": "temperature",
+          "value": "GVL_Hmi.g_stStatus.rCoolantTemp",
+          "unit": "°C",
+          "decimals": 0,
+          "min": -40,
+          "max": 210
+        },
+        {
+          "type": "value",
+          "at": [
+            19,
+            1,
+            6,
+            3
+          ],
+          "title": "Oil Temperature",
+          "icon": "temperature",
+          "value": "GVL_Hmi.g_stStatus.rOilTemp",
+          "unit": "°C",
+          "decimals": 0,
+          "min": -40,
+          "max": 210
+        },
+        {
+          "type": "value",
+          "at": [
+            1,
+            4,
+            6,
+            3
+          ],
+          "title": "Oil Pressure",
+          "icon": "pressure",
+          "value": "GVL_Hmi.g_stStatus.rOilPressure",
+          "unit": "kPa",
+          "decimals": 0,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "type": "value",
+          "at": [
+            7,
+            4,
+            6,
+            3
+          ],
+          "title": "Fuel Pressure",
+          "icon": "pressure",
+          "value": "GVL_Hmi.g_stStatus.rFuelPressure",
+          "unit": "kPa",
+          "decimals": 0,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "type": "value",
+          "at": [
+            13,
+            4,
+            6,
+            3
+          ],
+          "title": "Coolant Level",
+          "icon": "level",
+          "value": "GVL_Hmi.g_stStatus.rCoolantLevel",
+          "unit": "%",
+          "decimals": 0,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "status",
+          "at": [
+            19,
+            4,
+            6,
+            3
+          ],
+          "title": "Switches",
+          "icon": "info",
+          "items": [
+            {
+              "label": "Parking Brake Set",
+              "on": "GVL_Hmi.g_stStatus.stChassis.eParkBrake = EN_SwitchState.On"
+            },
+            {
+              "label": "Service Brake Pressed",
+              "on": "GVL_Hmi.g_stStatus.stChassis.eBrakeSwitch = EN_SwitchState.On",
+              "tone": "neutral"
+            },
+            {
+              "label": "Clutch Pressed",
+              "on": "GVL_Hmi.g_stStatus.stChassis.eClutchSwitch = EN_SwitchState.On",
+              "tone": "neutral"
+            },
+            {
+              "label": "PTO Active",
+              "on": "GVL_Hmi.g_stStatus.stChassis.xPtoActive",
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "type": "state",
+          "at": [
+            1,
+            7,
+            4,
+            2
+          ],
+          "title": "EEC1",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eec1] = EN_PgnState.Timeout",
+              "text": "Timeout",
+              "tone": "alarm"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eec1] = EN_PgnState.WaitFirst",
+              "text": "Waiting",
+              "tone": "warn"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eec1] = EN_PgnState.Ok",
+              "text": "Received",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Disabled",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "state",
+          "at": [
+            5,
+            7,
+            4,
+            2
+          ],
+          "title": "CCVS1",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Ccvs1] = EN_PgnState.Timeout",
+              "text": "Timeout",
+              "tone": "alarm"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Ccvs1] = EN_PgnState.WaitFirst",
+              "text": "Waiting",
+              "tone": "warn"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Ccvs1] = EN_PgnState.Ok",
+              "text": "Received",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Disabled",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "state",
+          "at": [
+            9,
+            7,
+            4,
+            2
+          ],
+          "title": "ET1",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Et1] = EN_PgnState.Timeout",
+              "text": "Timeout",
+              "tone": "alarm"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Et1] = EN_PgnState.WaitFirst",
+              "text": "Waiting",
+              "tone": "warn"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Et1] = EN_PgnState.Ok",
+              "text": "Received",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Disabled",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "state",
+          "at": [
+            13,
+            7,
+            4,
+            2
+          ],
+          "title": "EFL/P1",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eflp1] = EN_PgnState.Timeout",
+              "text": "Timeout",
+              "tone": "alarm"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eflp1] = EN_PgnState.WaitFirst",
+              "text": "Waiting",
+              "tone": "warn"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Eflp1] = EN_PgnState.Ok",
+              "text": "Received",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Disabled",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "state",
+          "at": [
+            17,
+            7,
+            4,
+            2
+          ],
+          "title": "DM1",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Dm1] = EN_PgnState.Timeout",
+              "text": "Timeout",
+              "tone": "alarm"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Dm1] = EN_PgnState.WaitFirst",
+              "text": "Waiting",
+              "tone": "warn"
+            },
+            {
+              "on": "GVL_Hmi.g_stStatus.aePgnState[EN_PgnIdx.Dm1] = EN_PgnState.Ok",
+              "text": "Received",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Disabled",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "state",
+          "at": [
+            21,
+            7,
+            4,
+            2
+          ],
+          "title": "CAN Bus",
+          "states": [
+            {
+              "on": "GVL_Hmi.g_stStatus.xBusOk",
+              "text": "Bus OK",
+              "tone": "ok"
+            }
+          ],
+          "idle": {
+            "text": "Bus Off",
+            "tone": "alarm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnostics",
+      "title": "Diagnostics",
+      "theme": "light",
+      "icon": "alarm",
+      "info": [
+        {
+          "label": "Shown Alarms",
+          "value": "GVL_Hmi.g_stStatus.usiAlarmCount",
+          "decimals": 0
+        }
+      ],
+      "machine": {
+        "states": [
+          {
+            "on": "GVL_Hmi.g_stStatus.xPermit",
+            "text": "Permit Given",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "idle": {
+          "text": "Permit Blocked",
+          "tone": "warn",
+          "icon": "warning"
+        },
+        "detail": "GVL_Hmi.g_stStatus.sBlock"
+      },
+      "login": false,
+      "size": "1280x720",
+      "grid": [
+        24,
+        12
+      ],
+      "widgets": [
+        {
+          "type": "status",
+          "at": [
+            1,
+            1,
+            6,
+            4
+          ],
+          "title": "DM1 Lamps",
+          "icon": "warning",
+          "items": [
+            {
+              "label": "Malfunction Lamp",
+              "on": "GVL_Hmi.g_stStatus.stDm1.eMil = EN_LampState.On",
+              "tone": "warn"
+            },
+            {
+              "label": "Red Stop Lamp",
+              "on": "GVL_Hmi.g_stStatus.stDm1.eRedStop = EN_LampState.On",
+              "tone": "alarm"
+            },
+            {
+              "label": "Amber Warning Lamp",
+              "on": "GVL_Hmi.g_stStatus.stDm1.eAmber = EN_LampState.On",
+              "tone": "warn"
+            },
+            {
+              "label": "Protect Lamp",
+              "on": "GVL_Hmi.g_stStatus.stDm1.eProtect = EN_LampState.On",
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "type": "status",
+          "at": [
+            1,
+            5,
+            6,
+            5
+          ],
+          "title": "Status",
+          "icon": "info",
+          "items": [
+            {
+              "label": "Alarm Not Acknowledged",
+              "off": "All Alarms Acknowledged",
+              "on": "GVL_Hmi.g_stStatus.xAnyUnacked",
+              "tone": "alarm"
+            },
+            {
+              "label": "Configuration Valid",
+              "off": "Configuration Invalid",
+              "on": "GVL_Hmi.g_stStatus.xCfgValid"
+            },
+            {
+              "label": "Last Apply Rejected",
+              "off": "No Rejected Apply",
+              "on": "GVL_Hmi.g_stStatus.xApplyRejected",
+              "tone": "warn"
+            },
+            {
+              "label": "Simulation Active",
+              "off": "Simulation Off",
+              "on": "GVL_Hmi.g_stStatus.xSimEnable",
+              "tone": "neutral"
+            },
+            {
+              "label": "DTC List Overflow",
+              "off": "DTC List Complete",
+              "on": "GVL_Hmi.g_stStatus.stDm1.xOverflow",
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "at": [
+            7,
+            1,
+            6,
+            9
+          ],
+          "title": "Active DTCs",
+          "icon": "alarm",
+          "visu": "Visu_DtcList"
+        },
+        {
+          "type": "frame",
+          "at": [
+            13,
+            1,
+            12,
+            6
+          ],
+          "title": "Event Log",
+          "icon": "time",
+          "visu": "Visu_EventLog"
+        },
+        {
+          "type": "value",
+          "at": [
+            13,
+            7,
+            4,
+            3
+          ],
+          "title": "Alarms",
+          "value": "GVL_Hmi.g_stStatus.usiAlarmCount",
+          "decimals": 0
+        },
+        {
+          "type": "value",
+          "at": [
+            17,
+            7,
+            4,
+            3
+          ],
+          "title": "Tests Passed",
+          "value": "GVL_Hmi.g_stStatus.uiTestPassed",
+          "decimals": 0
+        },
+        {
+          "type": "value",
+          "at": [
+            21,
+            7,
+            4,
+            3
+          ],
+          "title": "Tests Failed",
+          "value": "GVL_Hmi.g_stStatus.uiTestFailed",
+          "decimals": 0
+        },
+        {
+          "type": "buttons",
+          "at": [
+            1,
+            10,
+            24,
+            3
+          ],
+          "title": "Commands",
+          "items": [
+            {
+              "label": "Acknowledge",
+              "variable": "GVL_Hmi.g_stCmd.xAck",
+              "action": "set",
+              "tone": "neutral",
+              "icon": "check"
+            },
+            {
+              "label": "Load Defaults",
+              "variable": "GVL_Hmi.g_stCmd.xLoadDefaults",
+              "action": "set",
+              "tone": "neutral",
+              "icon": "recipe"
+            },
+            {
+              "label": "Apply",
+              "variable": "GVL_Hmi.g_stCmd.xApplyCfg",
+              "action": "set",
+              "tone": "neutral",
+              "icon": "settings"
+            },
+            {
+              "label": "Clear Log",
+              "variable": "GVL_Hmi.g_stCmd.xClearLog",
+              "action": "set",
+              "tone": "neutral",
+              "icon": "reset"
+            },
+            {
+              "label": "Run Tests",
+              "variable": "GVL_Hmi.g_stCmd.xRunTests",
+              "action": "set",
+              "tone": "neutral",
+              "icon": "play"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
